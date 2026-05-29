@@ -1,0 +1,1 @@
+"""BugSage AI — Generation subpackage"""

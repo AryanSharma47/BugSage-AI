@@ -1,0 +1,58 @@
+# ──────────────────────────────────────────────────
+#   BugSage AI — Configuration
+# ──────────────────────────────────────────────────
+
+# Path to the target repository BugSage should index and fix bugs in.
+# Use "sample_target" to use the built-in demo project.
+target_repo_path: "sample_target"
+
+# FAISS index storage directory
+faiss_index_dir: "data/faiss_index"
+
+# Tickets and review docs storage
+tickets_dir: "data/tickets"
+review_docs_dir: "data/review_docs"
+
+# ── Retrieval ──────────────────────────────────────
+retrieval:
+  # Sentence-transformer model for code embeddings
+  embedding_model: "all-MiniLM-L6-v2"
+  # Number of top code chunks to retrieve per query
+  top_k: 8
+  # Chunk size in characters
+  chunk_size: 1500
+  # Overlap between chunks in characters
+  chunk_overlap: 200
+  # File extensions to index
+  extensions:
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".java"
+    - ".go"
+    - ".cpp"
+    - ".c"
+
+# ── Generation ────────────────────────────────────
+generation:
+  # Available models: "gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"
+  # Use gemini-1.5-flash if hitting quota limits (faster & cheaper)
+  model: "gemini-2.5-flash"
+  fallback_model: "gemini-1.5-flash"  # Used if primary model hits quota
+  temperature: 0.2
+  max_output_tokens: 8192
+
+# ── Testing ───────────────────────────────────────
+testing:
+  timeout_seconds: 60
+  temp_dir: "data/temp_tests"
+
+# ── Webhook Server ────────────────────────────────
+webhook:
+  host: "0.0.0.0"
+  port: 5001
+
+# ── UI ───────────────────────────────────────────
+ui:
+  refresh_interval_seconds: 3
+  max_tickets_shown: 50
